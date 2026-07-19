@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello, BSEd English</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: #ffffff;
+      color: #202020;
+    }
+
+    .loading-screen {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(230, 230, 230, 0.45), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(240, 240, 240, 0.7), transparent 30%),
+        #ffffff;
+      animation: fadeOut 0.8s ease 4.2s forwards;
+    }
+
+    /* Decorative background circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .circle.one {
+      width: 300px;
+      height: 300px;
+      top: -120px;
+      left: -80px;
+    }
+
+    .circle.two {
+      width: 450px;
+      height: 450px;
+      bottom: -250px;
+      right: -150px;
+      animation-delay: 0.7s;
+    }
+
+    .circle.three {
+      width: 120px;
+      height: 120px;
+      top: 15%;
+      right: 15%;
+      animation-delay: 1.2s;
+    }
+
+    /* Main content */
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: min(90%, 650px);
+    }
+
+    .hello {
+      opacity: 0;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: #777;
+      margin-bottom: 18px;
+      animation: slideUp 0.8s ease 0.2s forwards;
+    }
+
+    .title {
+      opacity: 0;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -3px;
+      color: #171717;
+      line-height: 1.05;
+      animation: slideUp 0.9s ease 0.6s forwards;
+    }
+
+    .title span {
+      display: inline-block;
+      color: #888;
+      font-weight: 300;
+    }
+
+    .subtitle {
+      opacity: 0;
+      margin-top: 24px;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+      animation: fadeIn 0.8s ease 1.3s forwards;
+    }
+
+    /* Animated line */
+    .loader-container {
+      opacity: 0;
+      margin: 42px auto 0;
+      width: min(90%, 360px);
+      animation: fadeIn 0.8s ease 1.7s forwards;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 2px;
+      background: #eeeeee;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      background: #222222;
+      animation: loading 5s linear forwards;
+    }
+
+    .loader-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    .percentage {
+      color: #222;
+      font-weight: 600;
+    }
+
+    /* Small decorative dot */
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #222;
+      border-radius: 50%;
+      margin: 34px auto 0;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Redirect message */
+    .redirect-message {
+      opacity: 0;
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: #aaa;
+      animation: fadeIn 0.8s ease 2s forwards;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes loading {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.7);
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(4deg);
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="loading-screen">
+
+    <!-- Minimal decorative background -->
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
+
+    <section class="content">
+
+      <div class="hello">HELLO,</div>
+
+      <h1 class="title">
+        BSEd <span>English</span>
+      </h1>
+
+      <p class="subtitle">
+        Language • Literature • Learning
+      </p>
+
+      <div class="loader-container">
+        <div class="loader-track">
+          <div class="loader-bar"></div>
+        </div>
+
+        <div class="loader-info">
+          <span>Preparing your experience</span>
+          <span class="percentage" id="percentage">0%</span>
+        </div>
+      </div>
+
+      <div class="dot"></div>
+
+      <p class="redirect-message">
+        Please wait while we take you to the English page...
+      </p>
+
+    </section>
+
+  </main>
+
+  <script>
+    const percentage = document.getElementById("percentage");
+    const duration = 5000;
+    const startTime = Date.now();
+
+    function updateProgress() {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(Math.floor((elapsed / duration) * 100), 100);
+
+      percentage.textContent = progress + "%";
+
+      if (progress < 100) {
+        requestAnimationFrame(updateProgress);
+      }
+    }
+
+    updateProgress();
+
+    // Redirect after exactly 5 seconds
+    setTimeout(() => {
+      window.location.href =
+        "https://macquery-online-1.jimdosite.com/english/";
+    }, 5000);
+  </script>
+
+</body>
+</html>
